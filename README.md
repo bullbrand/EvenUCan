@@ -53,7 +53,7 @@ Get the latest version from the [Releases](../../releases) page.
 | **macOS** (Apple silicon and Intel) | `EvenUCan-x.x.x.dmg` | Open it and drag EvenUCan into Applications. The first time, right-click the app and choose **Open**, because it is not signed by Apple yet. |
 | **Linux** | `EvenUCan-x.x.x.AppImage` or `evenucan_x.x.x_amd64.deb` | AppImage: make it runnable (`chmod +x EvenUCan-*.AppImage`), then double-click it. Debian or Ubuntu: `sudo apt install ./evenucan_*.deb`. |
 
-Every version needs **Python 3** and the **Pillow** package, because the app starts a small helper that runs in the background. Get Python from [python.org](https://www.python.org/downloads/), make sure it is on your PATH, then run `pip install pillow`.
+The Windows and Linux installers include everything the app needs, so you don't install anything else. **The Mac version is the exception for now:** it needs [Python 3](https://www.python.org/downloads/) on your PATH, then `pip install pillow` in Terminal. (The app runs a small background helper that needs Python and the Pillow image package.)
 
 Then open EvenUCan and start a new project. Follow the Enclosure Wizard, or start from a ready-made idea in the Cookbook.
 
