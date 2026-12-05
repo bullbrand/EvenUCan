@@ -16,3 +16,5 @@ projects-dir.txt
 # API keys and Wi-Fi (never commit)
 secrets.json
 secrets.json.tmp
+build/python-runtime/
+build/python-cache/

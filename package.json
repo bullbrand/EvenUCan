@@ -8,15 +8,15 @@
   "license": "SEE LICENSE IN LICENSE.txt",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --publish never",
-    "dist:dir": "electron-builder --win --dir --publish never",
+    "dist": "node tools/fetch-python.js win && electron-builder --win --publish never",
+    "dist:dir": "node tools/fetch-python.js win && electron-builder --win --dir --publish never",
     "predist": "node tools/bump-version.js --require-clean",
     "predist:dir": "node tools/bump-version.js --require-clean",
     "postdist": "node tools/release-commit.js",
     "postdist:dir": "node tools/release-commit.js",
     "check:colours": "node tools/check-colours.js",
-    "dist:mac": "electron-builder --mac --publish never",
-    "dist:linux": "electron-builder --linux --publish never"
+    "dist:mac": "node tools/fetch-python.js mac && electron-builder --mac --publish never",
+    "dist:linux": "node tools/fetch-python.js linux && electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.0",
@@ -69,6 +69,10 @@
           "drivers/**/*",
           "icons/**/*"
         ]
+      },
+      {
+        "from": "build/python-runtime",
+        "to": "python"
       }
     ],
     "icon": "build/icon",

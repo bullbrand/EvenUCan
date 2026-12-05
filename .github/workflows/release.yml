@@ -21,14 +21,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # The macOS job is left out until its bundled Python is set up (tools/fetch-python.js mac).
           - os: windows-latest
             target: --win
+            py: win
             files: dist/*.exe dist/*.exe.blockmap
-          - os: macos-latest
-            target: --mac
-            files: dist/*.dmg
           - os: ubuntu-latest
             target: --linux
+            py: linux
             files: dist/*.AppImage dist/*.deb
     runs-on: ${{ matrix.os }}
     env:
@@ -56,6 +56,9 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Prepare the bundled Python (with Pillow)
+        run: node tools/fetch-python.js ${{ matrix.py }}
 
       - name: Build installers
         run: npx electron-builder ${{ matrix.target }} --publish never

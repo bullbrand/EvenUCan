@@ -32,9 +32,19 @@ const serverEnv = () => {
   return { ...process.env, EVENUCAN_DATA_DIR: path.join(local, 'data'), EVENUCAN_FIRMWARE_DIR: path.join(app.getPath('documents'), 'EvenUCan', 'firmware'), EVENUCAN_MODELS_DIR: path.join(app.getPath('documents'), 'EvenUCan', 'models'), EVENUCAN_PROJECTS_DIR: path.join(app.getPath('documents'), 'EvenUCan', 'Projects') };
 };
 
+// The Python that ships inside the installer (build/python-runtime, see tools/fetch-python.js). Only in an installed copy.
+const bundledPython = () => {
+  if (!app.isPackaged) return null;
+  const p = process.platform === 'win32'
+    ? path.join(process.resourcesPath, 'python', 'python.exe')
+    : path.join(process.resourcesPath, 'python', 'bin', 'python3');
+  return fs.existsSync(p) ? p : null;
+};
+
 const startServer = async () => {
   if (await ping()) return true;                                  // already running (e.g. from start.bat): reuse it
-  for (const exe of ['python', 'python3', 'py']) {
+  const pythons = [bundledPython(), 'python', 'python3', 'py'].filter(Boolean);   // bundled first, then any installed Python
+  for (const exe of pythons) {
     let failed = false;
     const p = spawn(exe, ['server.py'], { cwd: ROOT, windowsHide: true, stdio: 'ignore', env: serverEnv() });
     p.on('error', () => { failed = true; });
@@ -105,7 +115,7 @@ else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(async () => {
     if (!(await startServer())) {
-      dialog.showErrorBox('EvenUCan could not start', 'EvenUCan needs Python to run its local helper, and could not start it.\n\nInstall Python 3 from python.org (tick "Add Python to PATH"), then open EvenUCan again.');
+      dialog.showErrorBox('EvenUCan could not start', 'EvenUCan could not start its local helper.\n\nTry installing EvenUCan again. If it still fails, install Python 3 from python.org (tick "Add Python to PATH") and run  pip install pillow , then open EvenUCan again.');
       app.quit(); return;
     }
     require('./native').register({ origin: `http://localhost:${PORT}`, getWindow: () => win });
