@@ -1,0 +1,69 @@
+name: Build and attach installers
+
+# Runs when a version tag (v2.0.1, v2.0.2 ...) is pushed, or by hand from the Actions tab
+# (type the tag, for example v2.0.1, to add the files to that existing release).
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build, for example v2.0.1'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+            files: dist/*.exe dist/*.exe.blockmap
+          - os: macos-latest
+            target: --mac
+            files: dist/*.dmg
+          - os: ubuntu-latest
+            target: --linux
+            files: dist/*.AppImage dist/*.deb
+    runs-on: ${{ matrix.os }}
+    env:
+      # No code signing certificates are set up, so skip signing on every platform.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Work out the tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: npm ci
+
+      - name: Build installers
+        run: npx electron-builder ${{ matrix.target }} --publish never
+
+      - name: Attach to the release
+        shell: bash
+        run: |
+          TAG="${{ steps.tag.outputs.name }}"
+          # The first job to finish creates the release; the others add their files to it.
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "EvenUCan ${TAG#v}" --notes "Version ${TAG#v}" || true
+          gh release upload "$TAG" ${{ matrix.files }} --clobber

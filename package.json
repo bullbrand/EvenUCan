@@ -14,7 +14,9 @@
     "predist:dir": "node tools/bump-version.js --require-clean",
     "postdist": "node tools/release-commit.js",
     "postdist:dir": "node tools/release-commit.js",
-    "check:colours": "node tools/check-colours.js"
+    "check:colours": "node tools/check-colours.js",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.0",
@@ -97,6 +99,34 @@
     },
     "portable": {
       "artifactName": "EvenUCan-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "artifactName": "EvenUCan-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "maintainer": "David John Waugh <noreply@evenucan.invalid>",
+      "synopsis": "3D enclosure designer for novice makers",
+      "artifactName": "EvenUCan-${version}.${ext}"
     }
   }
 }
