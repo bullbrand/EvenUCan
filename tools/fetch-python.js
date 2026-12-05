@@ -33,7 +33,9 @@ const download = async (url, file) => {
 
   if (target === 'win') {
     const zip = await download(PY_WIN, path.join(cache, 'python-embed-win64.zip'));
-    run('powershell', ['-NoProfile', '-Command', `Expand-Archive -Force -LiteralPath '${zip}' -DestinationPath '${out}'`]);
+    // Windows 10+ ships bsdtar, which reads zip files. Use its full path: Git's GNU tar on PATH reads "C:" as a host name.
+    const bsdtar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+    run(bsdtar, ['-xf', zip, '-C', out]);
     // Embedded Python ignores site-packages unless the ._pth file lists it, and it does not add the script's
     // folder to the search path. In the installed app this runtime sits in resources\python and the helper's
     // files are in resources\webapp, so that folder is listed too (paths are relative to python.exe).
