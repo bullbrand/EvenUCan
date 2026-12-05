@@ -27,26 +27,52 @@ It is made for beginners, and it works offline.
 - **Plain words.** Steps and tips are written for people new to electronics.
 - **Safe to try.** Projects save to a folder on your computer. Online AI is used only if you add your own key.
 - **Works offline.** The main app needs no account and no internet connection.
-- **Local AI is optional.** If you want help with a plan, the app can run an AI model on your own computer. Nothing is sent online.
+- **Local AI is optional.** If you want help with a plan, the app can run an AI model on your own computer. Nothing is sent online. (Local AI is currently Windows only.)
 
-## Getting started
+## Download
 
-1. Download `EvenUCan-Setup-x.x.x.exe` from the [Releases](../../releases) page and run it. Windows only for now.
-2. Open EvenUCan and start a new project.
-3. Follow the Enclosure Wizard, or start from a ready-made idea in the Cookbook.
+Get the latest version from the [Releases](../../releases) page.
 
-The portable version (`EvenUCan-Portable`) runs without installing.
+| Your computer | File to download | What to do |
+|---|---|---|
+| **Windows** | `EvenUCan-Setup-x.x.x.exe` | Run it and follow the steps. Or use `EvenUCan-Portable-x.x.x.exe`, which needs no install. |
+| **macOS** (Apple silicon and Intel) | `EvenUCan-x.x.x.dmg` | Open it and drag EvenUCan into Applications. The first time, right-click the app and choose **Open**, because it is not signed by Apple yet. |
+| **Linux** | `EvenUCan-x.x.x.AppImage` or `evenucan_x.x.x_amd64.deb` | AppImage: make it runnable (`chmod +x EvenUCan-*.AppImage`), then double-click it. Debian or Ubuntu: `sudo apt install ./evenucan_*.deb`. |
 
-## For developers
+Every version needs **Python 3** installed, because the app starts a small helper that runs in the background. Get it from [python.org](https://www.python.org/downloads/) and make sure it is on your PATH.
+
+Then open EvenUCan and start a new project. Follow the Enclosure Wizard, or start from a ready-made idea in the Cookbook.
+
+## Build from source
+
+You need:
+
+- [Node.js](https://nodejs.org/) 20 or newer
+- [Git](https://git-scm.com/)
+- [Python 3](https://www.python.org/downloads/) on your PATH
+
+Then:
 
 ```
-npm install
+git clone https://github.com/bullbrand/EvenUCan.git
+cd EvenUCan
+npm ci
 npm start
 ```
 
-The app is plain HTML, JavaScript and CSS, with a small Python server for things a web page cannot do alone (USB boards, saving files, keeping keys safe). There is no build step for the web app.
+`npm start` opens the app straight from the folder, so you can try changes right away.
 
-To build the Windows installer: `npm run dist`.
+To build an installer:
+
+| Command | Builds | Runs on |
+|---|---|---|
+| `npm run dist` | Windows installer and portable exe | Windows |
+| `npm run dist:mac` | macOS `.dmg` | a Mac |
+| `npm run dist:linux` | Linux AppImage and `.deb` | Linux (or Windows with extra tools) |
+
+The finished files appear in the `dist` folder.
+
+The web app is plain HTML, JavaScript and CSS, with a small Python server for things a web page cannot do alone (USB boards, saving files, keeping keys safe). There is no build step for the web app itself.
 
 ## Documentation
 
