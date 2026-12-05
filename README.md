@@ -36,7 +36,8 @@ You can change the board, the power option or any part before you accept the pla
 
 ## Why it is good for new users
 
-- **You don't need to know CAD.** The wizard does the layout, and you only change what you want to.
+- **No CAD, no wiring diagrams, no coding from scratch.** EvenUCan lays out the box, works out which pins to use and how to join them, checks the power, and writes the starter code. You only change what you want to.
+- **Fewer tools to learn.** The code can be sent to the board over USB from inside the app, so you don't need a separate flashing tool.
 - **Plain words.** Steps and tips are written for people new to electronics.
 - **Safe to try.** Projects save to a folder on your computer. Online AI is used only if you add your own key.
 - **Works offline.** The main app needs no account and no internet connection.
