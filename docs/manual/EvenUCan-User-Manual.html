@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvenUCan User Manual</title>
+<style>
+  :root {
+    --ink: #1d232b;
+    --muted: #5b6573;
+    --line: #d9dee6;
+    --soft: #f4f6f9;
+    --accent: #1e5af0;
+    --tip: #e8f7ee;
+    --tip-ink: #1b6b3a;
+    --warn: #fff4e0;
+    --warn-ink: #7a4a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e7ebf1; --muted: #a7b0bd; --line: #3a4350; --soft: #1b2028; --accent: #7aa7ff;
+      --tip: #17301f; --tip-ink: #9fe0b5; --warn: #3a2c12; --warn-ink: #ffd58a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #e7ebf1; --muted: #a7b0bd; --line: #3a4350; --soft: #1b2028; --accent: #7aa7ff;
+    --tip: #17301f; --tip-ink: #9fe0b5; --warn: #3a2c12; --warn-ink: #ffd58a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #ffffff; color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body { background: #12161c; }
+  }
+  :root[data-theme="dark"] body { background: #12161c; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  header.cover { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  header.cover h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -0.5px; }
+  header.cover p { margin: 6px 0; color: var(--muted); }
+  nav.toc { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; margin: 28px 0; }
+  nav.toc h2 { font-size: 18px; margin: 0 0 8px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+  nav.toc li { margin: 2px 0; break-inside: avoid; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  @media (max-width: 640px) { nav.toc ol { columns: 1; } header.cover h1 { font-size: 30px; } }
+  section { padding-top: 12px; margin-top: 36px; }
+  h2 { font-size: 28px; margin: 0 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 20px; margin: 26px 0 8px; }
+  p, li { max-width: 74ch; }
+  ol.steps li, ul li { margin: 4px 0; }
+  .lead { font-size: 18px; color: var(--muted); }
+  figure { margin: 18px 0 24px; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .tip, .note, .warn {
+    border-radius: 8px; padding: 10px 14px; margin: 16px 0; max-width: 74ch;
+  }
+  .tip { background: var(--tip); color: var(--tip-ink); }
+  .note { background: var(--soft); border: 1px solid var(--line); }
+  .warn { background: var(--warn); color: var(--warn-ink); }
+  kbd { font: 13px ui-monospace, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 15px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+  th { background: var(--soft); }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40px; }
+  .pagebreak { break-before: page; }
+  @media print {
+    header.cover { padding-top: 0; }
+    nav.toc { break-inside: avoid; }
+    section { break-inside: auto; }
+    figure { break-inside: avoid; }
+    h2 { break-after: avoid; }
+    body { background: #fff !important; color: #000 !important; }
+    :root { --ink:#000; --muted:#333; --line:#bbb; --soft:#f4f4f4; --accent:#1e3a8a; --tip:#eef8f1; --tip-ink:#14532d; --warn:#fff7e6; --warn-ink:#7a4a00; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <h1>EvenUCan User Manual</h1>
+  <p class="lead">From idea to object: draw your own things and print them, or pick the parts for an electronics project, and let EvenUCan design the box, draw the wiring and write the code.</p>
+  <p>Manual for EvenUCan version 1.9.171. Every picture in this manual was taken from the app itself.</p>
+  <p>Free software under the GNU General Public Licence v3 or later. Copyright © 2026 David John Waugh.</p>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#welcome">What can EvenUCan do?</a></li>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#screen">The screen</a></li>
+    <li><a href="#drawing">Drawing and changing shapes</a></li>
+    <li><a href="#print">Making it ready to print</a></li>
+    <li><a href="#saving">Saving, opening and backups</a></li>
+    <li><a href="#parts">The Parts Library</a></li>
+    <li><a href="#box">The Enclosure Wizard and the box</a></li>
+    <li><a href="#wiring">Wiring</a></li>
+    <li><a href="#code">The code and sending it to your board</a></li>
+    <li><a href="#ai">The AI helper</a></li>
+    <li><a href="#cookbook">The Cookbook</a></li>
+    <li><a href="#photos">Measuring a part from photos</a></li>
+    <li><a href="#keys">Keyboard shortcuts and the Command Palette</a></li>
+    <li><a href="#problems">Problems and answers</a></li>
+    <li><a href="#reference">Reference: every menu</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="welcome">
+<h2>1. What can EvenUCan do?</h2>
+<p>EvenUCan takes you from an idea to a working gadget. Use as much or as little as you like. Each step leads to the next:</p>
+<ol class="steps">
+  <li><strong>Draw your own things.</strong> Sketch a flat shape, pull it up into 3D, round the edges and cut holes.</li>
+  <li><strong>Check it and print it.</strong> One click checks the model is ready to print, and a file opens in your slicer.</li>
+  <li><strong>Pick the parts for an electronics project.</strong> Search the Parts Library by what a part does, such as "temperature" or "oled".</li>
+  <li><strong>Get a box made for them.</strong> The Enclosure Wizard arranges the parts and builds a printable box and lid.</li>
+  <li><strong>Work out the wiring.</strong> A diagram and a tick-list show which pin goes to which.</li>
+  <li><strong>Get the code.</strong> EvenUCan writes the program for your board, and you can send it to the board.</li>
+</ol>
+<p>Everything runs on your own computer. Only the optional AI features use the internet.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="start">
+<h2>2. Getting started</h2>
+
+<h3>Starting EvenUCan</h3>
+<p>EvenUCan comes as an installer for Windows, a portable copy that runs from a USB stick, and a web version that you start with <strong>start.bat</strong>. Whichever you use, the screens below are the same.</p>
+<div class="note">If Windows shows a blue box saying it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>. You only need to do this once.</div>
+
+<h3>The first drawing</h3>
+<p>When you open EvenUCan on a new, empty drawing, the view cube is in the middle of the screen and asks which side you want to draw on. Click a side, or click <strong>Just start on the ground</strong>.</p>
+<figure>
+  <img src="images/01-start-screen.png" alt="New drawing with the question Which side do you want to draw on?">
+  <figcaption>Figure 1. A new drawing. Click a side of the cube to choose where you draw.</figcaption>
+</figure>
+
+<h3>Tell EvenUCan your printer</h3>
+<p>Set your printer's build size so EvenUCan can warn you when something is too big. Use the <strong>File</strong> menu, then <strong>Printer size...</strong>. Pick your printer from the list, or type the width, depth and height in mm, then click <strong>Save</strong>.</p>
+<figure>
+  <img src="images/printer-size.png" alt="The Printer build size window">
+  <figcaption>Figure 2. The Printer build size window. It is remembered for every drawing in this browser.</figcaption>
+</figure>
+
+<h3>Start a project step by step</h3>
+<p>If you have an idea for a gadget, click <strong>Build a Gadget</strong> at the top right. EvenUCan walks you through the whole project, one question at a time. You can also choose <strong>File &gt; Start a project (step by step)</strong>.</p>
+<figure>
+  <img src="images/build-gadget.png" alt="The window that asks what problem you would like to solve">
+  <figcaption>Figure 3. Build a Gadget. Type your idea in plain words, or click one of the examples.</figcaption>
+</figure>
+<p>A progress strip above the 3D view shows where you are: <strong>Idea, Parts, Box, Wiring, Code, Done</strong>. Each step has a tick when it is finished.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="screen">
+<h2>3. The screen</h2>
+<p>The screen has four parts.</p>
+<ul>
+  <li><strong>The top bar</strong> has <strong>File, Edit, Draw, Modify, View, Tools</strong> and <strong>Help</strong>, then the search box (Ctrl+K), <strong>Build a Gadget</strong>, <strong>Backup</strong>, <strong>Cookbook</strong> and <strong>Projects</strong>.</li>
+  <li><strong>The toolbar</strong> has one button for each tool, grouped by kind.</li>
+  <li><strong>The History panel</strong> on the left lists every step. Click a step to go back to it.</li>
+  <li><strong>The status bar</strong> at the bottom gives a hint for the tool you are using, the size of the model, and a box where you can type a number.</li>
+</ul>
+<figure>
+  <img src="images/05-toolbar.png" alt="The top bar and toolbar">
+  <figcaption>Figure 4. The top bar and the toolbar. The groups are File, Edit, Draw, Change shape, Join and hollow, Measure, Print bed, View, Tools and Help.</figcaption>
+</figure>
+<figure>
+  <img src="images/07-statusbar.png" alt="The status bar showing a hint and the size of the model">
+  <figcaption>Figure 5. The status bar. The hint on the left changes with the tool. The size of the model is shown in the middle.</figcaption>
+</figure>
+<p>The <strong>view cube</strong> in the top right turns with your view. Click a face to look straight at it. The side you click is the side you draw on. Drag the cube to turn the view.</p>
+<figure>
+  <img src="images/06b-viewcube.png" alt="The view cube in the top right corner">
+  <figcaption>Figure 6. The view cube. Click a face to look at it, an edge or corner for an angled view.</figcaption>
+</figure>
+
+<h3>Hover to see a name</h3>
+<p>Move the mouse over any toolbar button and wait a moment. A box shows the name of the tool, its shortcut key and what it does.</p>
+<figure>
+  <img src="images/tooltip.png" alt="A tooltip for the Rectangle tool">
+  <figcaption>Figure 7. The tooltip for the Rectangle tool: its name, its key (R) and what it does.</figcaption>
+</figure>
+
+<h3>The menus</h3>
+<p>Click a heading in the top bar to open its menu. While one menu is open, move the mouse onto another heading to switch. Press <kbd>Esc</kbd> to close it.</p>
+<figure>
+  <img src="images/menu-file.png" alt="The File menu">
+  <figcaption>Figure 8. The File menu: new, open, save, export, printer size and the print check.</figcaption>
+</figure>
+<figure>
+  <img src="images/menu-draw.png" alt="The Draw menu">
+  <figcaption>Figure 9. The Draw menu. The shortcut key is shown on the right of each tool.</figcaption>
+</figure>
+<figure>
+  <img src="images/menu-modify.png" alt="The Modify menu">
+  <figcaption>Figure 10. The Modify menu: slice, shell, holes, join, subtract, intersect, group, flip and mirror, resize and lay flat.</figcaption>
+</figure>
+<figure>
+  <img src="images/menu-view.png" alt="The View menu">
+  <figcaption>Figure 11. The View menu: the standard views, zoom, perspective or parallel view, and the units.</figcaption>
+</figure>
+<figure>
+  <img src="images/menu-tools.png" alt="The Tools menu">
+  <figcaption>Figure 12. The Tools menu. It opens the Parts Library, the Cookbook, the Box designer, the Wiring window, the code window, the AI helper key and the Keys and Wi-Fi window. The last item switches between dark and light themes.</figcaption>
+</figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="drawing">
+<h2>4. Drawing and changing shapes</h2>
+<p class="lead">EvenUCan works like SketchUp: draw a flat shape, then pull it up into 3D.</p>
+
+<h3>Draw a box</h3>
+<ol class="steps">
+  <li>Press <kbd>R</kbd> (Rectangle).</li>
+  <li>Click one corner on the ground.</li>
+  <li>Type the size, for example <kbd>60,40</kbd>, then press <kbd>Enter</kbd>. That makes a rectangle 60 mm by 40 mm. Typing a size is optional; you can also click the second corner.</li>
+  <li>Press <kbd>P</kbd> (Push/Pull), click the rectangle and move the mouse up. Click to finish, or type a height and press <kbd>Enter</kbd>.</li>
+</ol>
+<figure>
+  <img src="images/03-rectangle.png" alt="A rectangle drawn on the ground, 60 by 40 mm">
+  <figcaption>Figure 13. Step 3: a rectangle of 60 × 40 mm, typed in exactly.</figcaption>
+</figure>
+<figure>
+  <img src="images/04-push-pull.png" alt="A box pulled up from the rectangle">
+  <figcaption>Figure 14. Step 4: the rectangle pulled up into a box. The labels show its sizes. The height depends on how far you move the mouse, so yours may differ.</figcaption>
+</figure>
+
+<div class="tip">Type a number at any time a tool is waiting for a measurement, then press <kbd>Enter</kbd>. Two numbers are separated by a comma: <kbd>40,30</kbd> means 40 mm by 30 mm.</div>
+
+<h3>The tools</h3>
+<p>Each tool is on the toolbar and in the menus. The key is shown in brackets.</p>
+<table>
+  <tr><th>Tool</th><th>Key</th><th>What it does</th></tr>
+  <tr><td>Select</td><td>Space</td><td>Click to pick. Shift-click adds to the selection. Double-click picks a whole object.</td></tr>
+  <tr><td>Line</td><td>L</td><td>Draw straight lines. Join back to the start to make a face.</td></tr>
+  <tr><td>Rectangle</td><td>R</td><td>Draw a rectangle on the ground or on a face. Type <kbd>20,15,15</kbd> for a box (length, width, height).</td></tr>
+  <tr><td>Circle</td><td>C</td><td>Draw a circle. Type <kbd>36s</kbd> for a shape with 36 sides.</td></tr>
+  <tr><td>Arc</td><td>A</td><td>Click both ends, then pull out the curve.</td></tr>
+  <tr><td>Polygon</td><td>N</td><td>Draw a hexagon, triangle or any polygon. Type <kbd>3s</kbd>, <kbd>6s</kbd>, <kbd>8s</kbd> for the number of sides.</td></tr>
+  <tr><td>3D Shapes</td><td>D</td><td>Make a ball, cone, cylinder or pyramid in one go.</td></tr>
+  <tr><td>3D Text</td><td>(menu)</td><td>Type a label and place it on a face. Works offline.</td></tr>
+  <tr><td>Push/Pull</td><td>P</td><td>Pull a face out into 3D, or push it in to cut. Shift-click several faces first to push them together.</td></tr>
+  <tr><td>Move / Copy</td><td>M</td><td>Move the selection. Hold <kbd>Ctrl</kbd> to copy it.</td></tr>
+  <tr><td>Rotate</td><td>Q</td><td>Turn the selection around a point.</td></tr>
+  <tr><td>Round / Chamfer</td><td>J</td><td>Click the line where two faces meet to round it off. Type <kbd>3</kbd> for a 3 mm round, or <kbd>3c</kbd> for a 3 mm straight chamfer. Shift-click a box to round every edge.</td></tr>
+  <tr><td>Offset</td><td>F</td><td>Copy a face's outline a set distance inside or outside it. Useful for a rim or a tray wall.</td></tr>
+  <tr><td>Follow Me</td><td>W</td><td>Sweep a face along a path.</td></tr>
+  <tr><td>Slice</td><td>X</td><td>Cut a solid in two with a flat plane. Then move or delete either half.</td></tr>
+  <tr><td>Eraser</td><td>E</td><td>Click lines or faces to delete them.</td></tr>
+  <tr><td>Paint Bucket</td><td>B</td><td>Colour faces. Alt-click picks up a colour you already have.</td></tr>
+  <tr><td>Tape Measure</td><td>T</td><td>Measure between two points. Type a distance for an exact one.</td></tr>
+  <tr><td>Find Centre</td><td>K</td><td>Mark the halfway point between two points.</td></tr>
+  <tr><td>Orbit / Pan / Zoom</td><td>O / H / Z</td><td>Turn, slide and zoom the view. The right button also turns the view, and the middle button slides it.</td></tr>
+</table>
+
+<h3>Joining, cutting and grouping</h3>
+<ul>
+  <li><strong>Join (U)</strong> merges the selected solids into one.</li>
+  <li><strong>Subtract (S)</strong> cuts one solid out of another.</li>
+  <li><strong>Intersect</strong> keeps only the part where they overlap.</li>
+  <li><strong>Group (G)</strong> keeps things together so they select and move as one. <strong>Ungroup</strong> breaks the group (Shift+G).</li>
+  <li><strong>Hole</strong> (Modify menu) adds screw holes at sizes that print well. You choose the screw size and type, and whether the hole goes all the way through.</li>
+  <li><strong>Shell</strong> (Modify menu) hollows out a solid and leaves walls of the thickness you choose.</li>
+</ul>
+
+<h3>Undo</h3>
+<p>Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo, as many times as you like. <kbd>Ctrl</kbd>+<kbd>Y</kbd> puts it back. The History panel lists every step, so you can jump back several steps at once.</p>
+
+<h3>Moving around the 3D view</h3>
+<ul>
+  <li>Scroll the wheel to zoom in and out, towards the mouse.</li>
+  <li>Hold the right button and drag to turn the view round.</li>
+  <li>Hold the middle button (press the wheel down) and drag to slide the view.</li>
+  <li><kbd>Shift</kbd>+<kbd>Z</kbd> fits everything in view.</li>
+  <li>The View menu switches between <strong>Perspective</strong> (natural) and <strong>Parallel</strong> (no perspective, good for checking sizes by eye).</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="print">
+<h2>5. Making it ready to print</h2>
+<p>Before you send a model to your printer, ask EvenUCan to check it. Click the <strong>Check model for printing</strong> button in the toolbar (under Tools), or use the File menu.</p>
+<figure>
+  <img src="images/check-model.png" alt="The Print check panel saying Ready to print">
+  <figcaption>Figure 15. The Print check. When everything is fine it says <strong>Ready to print</strong>.</figcaption>
+</figure>
+<p>The check looks for:</p>
+<ul>
+  <li><strong>Gaps</strong> in the surface, where it should be solid.</li>
+  <li><strong>Faces that point the wrong way</strong> (inside out). Use <strong>Fix directions</strong> in the panel, or right-click the faces and choose <strong>Reverse faces</strong>.</li>
+  <li><strong>Loose lines</strong> and <strong>pieces floating in the air</strong>.</li>
+  <li><strong>Too big for your printer.</strong> If the model is bigger than the bed, EvenUCan says so. Each piece may still fit on its own; if so, print them one at a time.</li>
+</ul>
+<p>Click <strong>Zoom to problems</strong> to see where a problem is.</p>
+
+<h3>Build plates</h3>
+<p>You can have up to five build plates, all the same size as your printer bed. Each plate holds its own parts. The bar at the bottom left shows the plate you are on. Use <strong>+</strong> and <strong>−</strong> to add or remove plates, and <strong>Name</strong> to give a plate a name. <strong>Arrange on bed</strong> (Modify menu) spreads separate pieces across the plate.</p>
+
+<h3>Exporting for your slicer</h3>
+<ul>
+  <li><strong>3MF for 3D printing</strong> (File menu) is the recommended choice. It keeps the sizes in mm and keeps separate objects separate, so your slicer can arrange them.</li>
+  <li><strong>STL for 3D printing</strong> works with every slicer. Use it if your slicer will not open 3MF.</li>
+  <li><strong>OBJ (other 3D programs)</strong> is for other 3D programs.</li>
+  <li><strong>Picture of the view (PNG)</strong> saves a picture of what is on screen.</li>
+</ul>
+<p>Open the file in Cura, PrusaSlicer, Bambu Studio, OrcaSlicer or any other slicer, slice it and print.</p>
+
+<h3>Lay a face flat</h3>
+<p>Right-click a face and choose <strong>Lay flat on a face</strong> to tip the model so that face sits on the ground. Use this to put the best flat side down before you export. <strong>Lay all flat</strong> does the same for every piece.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="saving">
+<h2>6. Saving, opening and backups</h2>
+<p>EvenUCan saves your work as a <strong>.3mf</strong> file. This is also the file your slicer opens, so there is one file per project. The file keeps your drawing, your electronics settings, your parts, the wiring and the code together.</p>
+<ul>
+  <li><strong>Save (Ctrl+S)</strong> and <strong>Save As</strong> save the project.</li>
+  <li><strong>Open (Ctrl+O)</strong> opens a .3mf or .stl file. You can also drag a file into the window.</li>
+  <li><strong>New (Ctrl+N)</strong> starts an empty drawing. If you have unsaved changes, EvenUCan asks first.</li>
+  <li><strong>Autosave</strong> keeps a copy of your work as you go. If EvenUCan closes unexpectedly, it can bring your work back next time.</li>
+</ul>
+
+<h3>Keep a backup</h3>
+<p>Your work lives inside this browser on this computer. If Windows is reinstalled or the browser's data is cleared, it can be lost. Keep a backup file somewhere else, such as a USB stick, OneDrive, Google Drive or an email to yourself.</p>
+<p>Click <strong>Backup</strong> at the top right.</p>
+<figure>
+  <img src="images/backup.png" alt="The Keep your work safe window with Save my backup file, Choose a folder and Restore buttons">
+  <figcaption>Figure 16. The Backup window. <strong>Save my backup file</strong> makes a copy. <strong>Choose a folder</strong> keeps a copy in a folder for you. <strong>Restore from a backup file</strong> puts a copy back.</figcaption>
+</figure>
+<div class="note">Your AI keys and Wi-Fi passwords are <strong>not</strong> put in a backup file. You type them in again after a restore.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="parts">
+<h2>7. The Parts Library</h2>
+<p>The Parts Library holds over 2,000 boards, sensors, screens and modules. You do not need to know the part number. Search for what the part does.</p>
+<ol class="steps">
+  <li>Click <strong>Parts library...</strong> in the Tools menu, or the Parts library button in the Enclosure Wizard.</li>
+  <li>Type what the part does in the search box, for example <em>temperature</em>, <em>oled</em> or <em>motor driver</em>. You can also choose a kind from the list (board, sensor, display, motor and so on).</li>
+  <li>Click a part to see its picture, its size and its pins.</li>
+  <li>Use <strong>Use in enclosure</strong> to put it in the box you are designing.</li>
+</ol>
+<figure>
+  <img src="images/parts-library.png" alt="The Parts Library window showing the list of boards, the part editor and the pin picture">
+  <figcaption>Figure 17. The Parts Library. The list is on the left, the part's details in the middle, and its picture with the pins on the right.</figcaption>
+</figure>
+
+<h3>Check the sizes</h3>
+<div class="warn">Two parts with the same name can still be a little different in size from one maker to the next. The box is built from the sizes in the Parts Library. If your part is different, measure it, then correct the size in the part editor. Use <strong>Check size...</strong> to compare.</div>
+
+<h3>Add a part from a photo</h3>
+<p>If your part is not in the library, click <strong>Measure from photos</strong> to measure it from photos. See chapter 13. You can also use <strong>Snap with Phone (QR)</strong> to take the photo with your phone.</p>
+
+<h3>Fill in automatically (needs an AI key)</h3>
+<p><strong>Look up online</strong> and <strong>Read a drawing</strong> use the AI helper to find a part's sizes and pins. They need an AI key and an internet connection. See chapter 11.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="box">
+<h2>8. The Enclosure Wizard and the box</h2>
+<p>The Enclosure Wizard picks the layout and designs a printable box and lid around your parts. Open it with <strong>Build a Gadget</strong>, the progress strip, or the Box designer item in the Tools menu.</p>
+
+<h3>Step by step</h3>
+<ol class="steps">
+  <li><strong>Parts.</strong> Choose the parts for your box. Type a part's name in <em>Search all parts</em>, pick it from the list, and click <strong>Add</strong>. Set how many you need.</li>
+  <li><strong>Power.</strong> Choose <em>USB cable</em>, <em>Mains adapter</em> or <em>Battery inside</em>.</li>
+  <li><strong>Style.</strong> <em>Compact</em> makes the smallest box, with soldered wires. <em>Prototype / Dupont</em> leaves room for jumper plugs. <em>Rugged</em> has thicker walls and screw posts for a brass insert.</li>
+  <li><strong>Lid and box size.</strong> Choose the lid: <em>Push-fit lid (lip)</em> (the default for Compact and Prototype), <em>Snap-fit lid (clicks on)</em>, or <em>Screw-down lid (4 × M3)</em> (the default for Rugged). Then choose the box size.
+  <li><strong>Layout.</strong> The top view shows where each part sits. Drag a part to move it. Click <strong>Auto arrange</strong> to let EvenUCan find a compact layout, or <strong>Rotate part</strong> to turn one.</li>
+  <li><strong>Generate base + lid.</strong> EvenUCan builds the box and lid.</li>
+</ol>
+<figure>
+  <img src="images/box-designer-parts.png" alt="The Enclosure Wizard with three parts in the box and the top-view layout">
+  <figcaption>Figure 18. The Enclosure Wizard with three parts. The right side lists the checks: a tick is good, an exclamation mark is a warning to read.</figcaption>
+</figure>
+
+<h3>When the box is ready</h3>
+<p>After you click <strong>Generate base + lid</strong>, EvenUCan asks if it may replace the drawing with the box (Undo brings your drawing back). Then a <strong>Your box is ready</strong> window appears. Click <strong>Download 3MF (recommended)</strong> to save the box for your slicer, or <strong>Later</strong> to save it another time.</p>
+<figure>
+  <img src="images/box-generated.png" alt="The generated box in the 3D view, with the Print check panel">
+  <figcaption>Figure 19. The generated box in the 3D view. The Print check panel shows what to fix before printing. Here the check found faces that point the wrong way, so it is worth using <strong>Fix directions</strong> before you print.</figcaption>
+</figure>
+
+<div class="tip">If a hole is in the wrong place, drag the part to the right position inside the box and click <strong>Generate base + lid</strong> again. The box rebuilds around the new layout.</div>
+
+<h3>Snap-fit lid</h3>
+<p>Choose <em>Snap-fit lid (clicks on)</em> from the Lid list. EvenUCan then builds clips on the lid and cuts matching slots in the box walls. The lid clicks on and stays, without glue or screws. On narrow boxes (under 70 mm on a side) one slot is cut per wall; on wider boxes there are two.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="wiring">
+<h2>9. Wiring</h2>
+<p>The wiring window shows which pin on your board joins to which pin on each part. It picks safe pins for you and warns you wherever something needs care. Open it with the <strong>Wiring</strong> button in the Enclosure Wizard, or <strong>Tools &gt; Wiring...</strong>.</p>
+
+<figure>
+  <img src="images/wiring-list.png" alt="The wiring list with a tick box for each wire">
+  <figcaption>Figure 20. The Wiring list. Each wire is grouped by its colour, with a tick box. Tick each wire off as you solder it.</figcaption>
+</figure>
+
+<h3>Reading the diagram</h3>
+<figure>
+  <img src="images/wiring-diagram.png" alt="The wiring diagram with the board and three parts">
+  <figcaption>Figure 21. The wiring diagram. Red is 3.3 V power, dashed red is 5 V, black is ground and the other colours are signals. The key is at the bottom.</figcaption>
+</figure>
+<ul>
+  <li><strong>Click a wire, a part or a line in the list</strong> to see just that one. Everything else fades.</li>
+  <li><strong>One wire at a time</strong> walks you through the wires in order. Use <strong>Next</strong> and <strong>Back</strong>.</li>
+  <li><strong>Scroll</strong> to zoom, <strong>drag the background</strong> to move about, and click <strong>Fit</strong> to see the whole diagram.</li>
+  <li><strong>Save picture</strong> saves a sharp picture of the whole diagram. <strong>Save wiring list</strong> saves the list.</li>
+  <li><strong>Step-by-Step Build Guide</strong> makes a printable guide with multimeter checks.</li>
+</ul>
+<div class="note">The pins are chosen to be safe for your board. Some pins are never used because they stop the board from starting or crash it. EvenUCan skips them for you.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="code">
+<h2>10. The code and sending it to your board</h2>
+<p>EvenUCan writes the program for your board from the wiring and a few answers. For an ESP32 board it writes an <strong>ESPHome</strong> file. For an Arduino or Raspberry Pi it writes a starter sketch, which you can improve with the AI helper.</p>
+
+<figure>
+  <img src="images/esphome-tab.png" alt="The ESPHome tab with the buttons Flash to ESP32 (USB), Open in ESPHome and Copy YAML">
+  <figcaption>Figure 22. The ESPHome tab. The file is on the right. Use <strong>Copy YAML</strong> or <strong>Save .yaml...</strong> to keep it.</figcaption>
+</figure>
+
+<h3>Put the code on the board</h3>
+<ol class="steps">
+  <li>Plug your board into the computer with a <strong>data</strong> USB cable (some cables only charge).</li>
+  <li>Click <strong>Flash to ESP32 (USB)</strong> on the ESPHome tab.</li>
+  <li>Choose the board's COM port. Click <strong>Refresh Ports</strong> if it is not listed.</li>
+  <li>Click <strong>Start Flashing</strong>. Wait for the build and upload to finish.</li>
+</ol>
+<figure>
+  <img src="images/flash-window.png" alt="The ESP32 Compiler and USB Flasher window">
+  <figcaption>Figure 23. The flasher. Here no board is plugged in, so the COM port list says none was found.</figcaption>
+</figure>
+<div class="tip">If the flash fails to connect, press and hold the <strong>BOOT</strong> button on the board while you plug it in, then try again.</div>
+
+<h3>Or open it in ESPHome</h3>
+<p>Click <strong>Open in ESPHome</strong>. The ESPHome Device Builder opens with your device listed. Plug the board in and click <strong>Install</strong>.</p>
+
+<h3>Phone messages (ntfy)</h3>
+<p>If your gadget sends alerts to your phone, it uses the free <strong>ntfy</strong> app. Install ntfy, subscribe to the topic name shown in the wiring window, and the messages will pop up on your phone. Anyone who knows the topic name can read the messages, so keep it private.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="ai">
+<h2>11. The AI helper</h2>
+<p>The AI helper is optional. The drawing, the box, the wiring and the ESPHome code all work without it. The AI is used for:</p>
+<ul>
+  <li>Planning the parts for an idea you describe in plain words.</li>
+  <li>Writing code for a part that EvenUCan does not know yet.</li>
+  <li>Finding a part's size and pins (<strong>Look up online</strong>, <strong>Read a drawing</strong>).</li>
+  <li>Answering questions in <strong>Chat with AI Specialist</strong> (Tools menu).</li>
+</ul>
+<p>Choose one AI from <strong>Tools &gt; AI helper key...</strong>. The choices are:</p>
+<table>
+  <tr><th>AI</th><th>Cost</th><th>Notes</th></tr>
+  <tr><td>Local AI (Qwen Coder)</td><td>Free, offline</td><td>Runs on your own computer. No internet needed.</td></tr>
+  <tr><td>Google Gemini, Groq, OpenRouter</td><td>Free keys</td><td>Each needs a key from its website. Groq and OpenRouter cannot search the web or read PDFs.</td></tr>
+  <tr><td>Claude, ChatGPT (OpenAI), Grok (xAI), DeepSeek</td><td>Paid per use</td><td>You pay from credit on the provider's account.</td></tr>
+</table>
+<div class="note">Your key stays on your computer. It is never put in a backup file or sent to another device. Choose <strong>Carry on without AI</strong> in the wizard if you do not want to use it at all.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="cookbook">
+<h2>12. The Cookbook</h2>
+<p>The Cookbook has ready-made project ideas, and a place to keep your own recipes. Open it with the <strong>Cookbook</strong> button at the top right.</p>
+<figure>
+  <img src="images/cookbook.png" alt="The Cookbook window with a project called Doorway tripwire alarm">
+  <figcaption>Figure 24. The Cookbook. Each idea lists the parts you will need. Click <strong>Build this</strong> to start a project from it.</figcaption>
+</figure>
+<ul>
+  <li><strong>Ready-made ideas</strong> lists the built-in projects. Filter them with the list at the top.</li>
+  <li><strong>My parts</strong> is where you tick the parts you already own, and how many. The AI then favours projects that use your parts.</li>
+  <li><strong>New recipe</strong>, <strong>Save mine to a file</strong> and <strong>Add from a file</strong> let you keep and share your own ideas.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="photos">
+<h2>13. Measuring a part from photos</h2>
+<p>If a part is not in the library, you can measure it from photos. Open it with <strong>Tools &gt; Measure a part from photos...</strong>.</p>
+<figure>
+  <img src="images/measure-page.png" alt="The Auto-Measure page with the four steps and the Choose Photo button">
+  <figcaption>Figure 25. The measuring page. It has four steps: Top Photo, Side Photo, Name and Scan, and Verify and Save.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Lay the part flat, face up, with its printed text the right way up. Put a steel ruler or a pair of calipers right beside it, on the same flat surface.</li>
+  <li>Shoot straight down from about 30 to 40 cm up, with 2× zoom. Click <strong>Choose Photo 1 (Top View)</strong>, or <strong>Snap with Phone / Webcam</strong>.</li>
+  <li>Click the four corners of the part so the photo can be straightened.</li>
+  <li>Add a side photo to measure the height, then give the part a name and check the numbers.</li>
+  <li>Save the part. It then appears in the Parts Library.</li>
+</ol>
+<div class="tip"><strong>Caliper Mode</strong> at the top right is for measuring with a pair of calipers instead of photos.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="keys">
+<h2>14. Keyboard shortcuts and the Command Palette</h2>
+<p>Hover over a toolbar button to see its shortcut. Press <kbd>F1</kbd> at any time for the quick guide.</p>
+<figure>
+  <img src="images/quick-guide.png" alt="The quick guide window">
+  <figcaption>Figure 26. The quick guide (F1). It lists the shortcuts and the tools.</figcaption>
+</figure>
+
+<h3>The Command Palette</h3>
+<p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd>, or click the search box in the top bar, and type what you want. EvenUCan lists matching tools and actions. Use the arrow keys and <kbd>Enter</kbd>, and press <kbd>Esc</kbd> to close.</p>
+<figure>
+  <img src="images/command-palette.png" alt="The Command Palette with a search list">
+  <figcaption>Figure 27. The Command Palette.</figcaption>
+</figure>
+
+<h3>Shortcut keys</h3>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td>Space</td><td>Select tool</td></tr>
+  <tr><td>L, R, C, A, N, D</td><td>Line, Rectangle, Circle, Arc, Polygon, 3D Shapes</td></tr>
+  <tr><td>P, M, Q, J, F, W, X</td><td>Push/Pull, Move/Copy, Rotate, Round/Chamfer, Offset, Follow Me, Slice</td></tr>
+  <tr><td>E, B, T, K</td><td>Eraser, Paint Bucket, Tape Measure, Find Centre</td></tr>
+  <tr><td>O, H, Z</td><td>Orbit, Pan, Zoom</td></tr>
+  <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>
+  <tr><td>Ctrl+X, Ctrl+C, Ctrl+V</td><td>Cut, Copy, Paste</td></tr>
+  <tr><td>Ctrl+A / Ctrl+T</td><td>Select all / Select none</td></tr>
+  <tr><td>Ctrl+N / Ctrl+O</td><td>New / Open</td></tr>
+  <tr><td>Ctrl+S / Ctrl+Shift+S</td><td>Save / Save As</td></tr>
+  <tr><td>Ctrl+K</td><td>Command Palette</td></tr>
+  <tr><td>G / Shift+G</td><td>Group / Ungroup</td></tr>
+  <tr><td>U / S</td><td>Join / Subtract</td></tr>
+  <tr><td>Shift+H / Shift+U</td><td>Hide selected / Unhide all</td></tr>
+  <tr><td>Shift+Z</td><td>Zoom to fit everything</td></tr>
+  <tr><td>Delete</td><td>Delete the selection</td></tr>
+  <tr><td>Esc</td><td>Close the open window or menu, or cancel what you are drawing</td></tr>
+  <tr><td>F1</td><td>Quick guide</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="problems">
+<h2>15. Problems and answers</h2>
+<table>
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>Windows says it protected your PC.</td><td>Click <strong>More info</strong>, then <strong>Run anyway</strong>. Once only.</td></tr>
+  <tr><td>The model looks wrong in my slicer.</td><td>Run <strong>Check model for printing</strong>. If faces point the wrong way, use <strong>Fix directions</strong>. Try the 3MF export instead of STL.</td></tr>
+  <tr><td>The box holes are in the wrong place.</td><td>Drag the part to the right place inside the box, then click <strong>Generate base + lid</strong> again.</td></tr>
+  <tr><td>My part's size does not match.</td><td>Measure your part, then correct its size in the Parts Library. See chapter 7.</td></tr>
+  <tr><td>The flasher says no COM ports were found.</td><td>Use a data USB cable, click <strong>Refresh Ports</strong>, and try another USB port. If it still fails, hold <strong>BOOT</strong> while you plug the board in.</td></tr>
+  <tr><td>The AI asks for a key.</td><td>Choose <strong>Tools &gt; AI helper key...</strong> and add a key, or use the Local AI. You can always carry on without AI.</td></tr>
+  <tr><td>I closed the wizard.</td><td>Click <strong>Build a Gadget</strong> at the top right, or the step in the progress strip.</td></tr>
+  <tr><td>I cannot find a part.</td><td>Try different words, such as the function rather than the name. Or use <strong>Measure from photos</strong>.</td></tr>
+  <tr><td>I lost my work after a reinstall.</td><td>Restore it from a backup file in the Backup window.</td></tr>
+  <tr><td>No messages on my phone (ntfy).</td><td>Check the topic name matches exactly in the ntfy app, and that the gadget is on your Wi-Fi.</td></tr>
+</table>
+<p>For a problem that is not here, open <strong>Help</strong> and choose <strong>EvenUCan on GitHub</strong> to see the issue list.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="reference" class="pagebreak">
+<h2>16. Reference: every menu</h2>
+<table>
+  <tr><th>Menu</th><th>Items</th></tr>
+  <tr><td>File</td><td>Start a project (step by step), New Project, New, Open, Save, Save As, 3MF / STL / OBJ export, Picture of the view (PNG), Printer size, Check model for printing</td></tr>
+  <tr><td>Edit</td><td>Undo, Redo, Cut, Copy, Paste, Delete, Select all, Select none, Hide selected, Unhide all, Delete guides</td></tr>
+  <tr><td>Draw</td><td>Select, Line, Rectangle, Circle, Arc, Polygon, 3D Shapes, 3D Text, Push/Pull, Move/Copy, Rotate, Offset, Follow Me, Round/Chamfer, Eraser, Paint Bucket, Tape Measure, Find Centre</td></tr>
+  <tr><td>Modify</td><td>Slice, Shell (hollow out), Hole (screw holes), Join, Subtract, Intersect, Group, Ungroup, Flip and mirror, Resize to an exact size, Lay flat on a face, Lay all flat, Arrange on bed, Clear build plate</td></tr>
+  <tr><td>View</td><td>Standard 3D view, Top, Front, Right, Back, Left, Zoom to fit everything, Orbit, Pan, Zoom, Perspective, Parallel, Units (millimetres, centimetres, metres, inches, feet and inches)</td></tr>
+  <tr><td>Tools</td><td>Measure a part from photos, Command Palette, Start a project, Parts library, Open Cookbook, Box designer, Wiring, Code for your board, Chat with AI Specialist, AI helper key, Keys and Wi-Fi, Check model for printing, Light or dark theme</td></tr>
+  <tr><td>Help</td><td>Quick guide and shortcuts (F1), Icon guide, User manual (PDF), EvenUCan on GitHub, Check for updates, About EvenUCan</td></tr>
+</table>
+</section>
+
+<footer>
+  <p>EvenUCan version 1.9.171. Written and maintained by David John Waugh. Free software under the GNU General Public Licence v3 or later. Source code: github.com/bullbrand/EvenUCan</p>
+  <p>Third-party software: three.js (3D rendering), ESPHome (firmware builder), llama.cpp (local AI engine), the Manifold 3D engine, and the ntfy push service. Licence notices are in THIRD-PARTY-NOTICES.txt.</p>
+</footer>
+
+</div>
+</body>
+</html>
