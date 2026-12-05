@@ -1,15 +1,28 @@
 # EvenUCan
 
-**Design a box for your electronics project, from start to finish, without being an expert.**
+**Describe your electronics project in plain words, and EvenUCan designs the box for it automatically, from start to finish, without you being an expert.**
 
-EvenUCan is a free app for makers who build things with boards like the ESP32 or Arduino. You pick the parts you want to use, and it helps you:
+EvenUCan is a free app for makers who build things with boards like the ESP32 or Arduino. Tell it what you want to build, and it automatically:
 
-- lay them out in a box that fits,
-- draw the wiring,
-- write the code for the board,
-- and export a file your 3D printer can print.
+- picks the parts and the board,
+- lays them out in a box that fits,
+- draws the wiring,
+- writes the code for the board,
+- and exports a file your 3D printer can print.
 
 It is made for beginners, and it works offline.
+
+## Automatic design: the biggest feature
+
+Type your idea in your own words, for example "a weather station that shows the temperature on a small screen and sends me a message when it rains". EvenUCan plans the whole project for you:
+
+- **Parts and board:** chosen from the Parts Library, with a reason for each one.
+- **Power:** it works out whether the project runs from USB or a battery.
+- **Box:** it sizes the box and places every part, with holes already lined up with the sockets and buttons.
+- **Wiring and code:** the pins are joined for you, and starter code is written for the board.
+- **Checks:** a built-in wiring and power check looks for mistakes before you print.
+
+You can change the board, the power option or any part before you accept the plan. An offline planner is built in. For more detailed plans you can use the local AI on your computer, or an online AI with your own key.
 
 ## What you can do
 
